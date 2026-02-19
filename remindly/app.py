@@ -4,6 +4,7 @@ from models import db, User
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from twilio.rest import Client
+from twilio.twiml.messaging_response import MessagingResponse
 from apscheduler.schedulers.background import BackgroundScheduler
 import pytz
 import re
@@ -18,6 +19,7 @@ load_dotenv()
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv("SECRET_KEY", "supersecret")
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///remindly.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
 
@@ -112,7 +114,7 @@ def logout():
 @login_required
 def create_order():
     order = razorpay_client.order.create({
-        "amount": 19900,
+        "amount": 19900,  # 199 INR
         "currency": "INR",
         "payment_capture": 1
     })
@@ -127,7 +129,7 @@ def payment_success():
     return jsonify({"status": "success"})
 
 # ======================
-# SEND REMINDER
+# SEND REMINDER FUNCTION
 # ======================
 def send_reminder(to, message):
     twilio_client.messages.create(
@@ -144,21 +146,31 @@ def whatsapp():
     incoming_msg = request.form.get("Body")
     sender = request.form.get("From")
 
+    resp = MessagingResponse()
+
+    if not incoming_msg or not sender:
+        resp.message("Invalid request.")
+        return str(resp)
+
     phone = sender.replace("whatsapp:", "")
     user = User.query.filter_by(phone=phone).first()
 
     if not user:
-        return "Please signup first."
+        resp.message("Please signup first on the website.")
+        return str(resp)
 
     if user.plan == "free" and user.reminders_used >= 5:
-        return "Free limit reached. Upgrade to Pro."
+        resp.message("Free limit reached. Upgrade to Pro.")
+        return str(resp)
 
     msg = incoming_msg.lower()
     msg = re.sub(r'(\d{1,2})[.\-\s](\d{2})', r'\1:\2', msg)
 
     time_match = re.search(r'(\d{1,2})(?::(\d{2}))?\s?(am|pm)', msg)
+
     if not time_match:
-        return "Please specify time like 5 pm."
+        resp.message("Please specify time like 5 pm.")
+        return str(resp)
 
     hour = int(time_match.group(1))
     minute = int(time_match.group(2)) if time_match.group(2) else 0
@@ -187,14 +199,17 @@ def whatsapp():
     user.reminders_used += 1
     db.session.commit()
 
-    return f"Reminder set for {reminder_time.strftime('%Y-%m-%d %I:%M %p')}"
+    resp.message(
+        f"✅ Reminder set for {reminder_time.strftime('%Y-%m-%d %I:%M %p')}"
+    )
+
+    return str(resp)
 
 # ======================
-# START SERVER (MOBILE ACCESSIBLE)
+# START SERVER
 # ======================
 if __name__ == "__main__":
     print("🚀 Starting Remindly Server...")
     with app.app_context():
         db.create_all()
-    app.run(host="0.0.0.0", port=5000, debug=True)
-    
+    app.run()
