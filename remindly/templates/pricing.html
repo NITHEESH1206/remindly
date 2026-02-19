@@ -1,0 +1,26 @@
+<h1>Upgrade to Pro</h1>
+
+<button id="rzp-button">Subscribe ₹199</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "19900",
+    "currency": "INR",
+    "name": "Remindly",
+    "description": "Pro Plan - 30 Days",
+    "handler": function (response){
+        fetch("/payment-success", { method: "POST" })
+        .then(() => window.location.href="/dashboard");
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>

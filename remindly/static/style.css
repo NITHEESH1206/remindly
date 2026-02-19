@@ -1,0 +1,32 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+.hero {
+    margin-top: 100px;
+}
+
+.btn {
+    background: #25D366;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.pricing-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}

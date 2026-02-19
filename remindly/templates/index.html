@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remindly - Smart WhatsApp Reminders</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .navbar a {
+            text-decoration: none;
+            margin-left: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: white;
+            color: #128C7E;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .features {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .features h2 {
+            margin-bottom: 40px;
+        }
+
+        .feature-box {
+            display: inline-block;
+            width: 250px;
+            margin: 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #eee;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .feature-box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div><strong>Remindly</strong></div>
+        <div>
+            <a href="/pricing">Pricing</a>
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>Never Forget Anything Again 🚀</h1>
+        <p>Just send a WhatsApp message and get reminded automatically.</p>
+        <a href="/signup" class="btn">Start Free</a>
+        <a href="/pricing" class="btn">View Pricing</a>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features">
+        <h2>How It Works</h2>
+
+        <div class="feature-box">
+            <h3>📱 Send Message</h3>
+            <p>Text like: <br><strong>Remind me at 6 am to go gym</strong></p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⚡ Smart Parsing</h3>
+            <p>We understand normal English time formats.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⏰ Get Reminder</h3>
+            <p>Receive automatic WhatsApp reminder at the right time.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 Remindly. All rights reserved.
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Remindly</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .logout {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Dashboard 📊</h1>
+
+    <div class="card">
+        <h3>Account Info</h3>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Plan:</strong> {{ user.plan }}</p>
+        <p><strong>Reminders Used:</strong> {{ user.reminders_used }}</p>
+
+        {% if user.plan == "free" %}
+            <a href="/upgrade" class="btn">Upgrade to Pro 🚀</a>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>How It Works</h3>
+        <p>Send WhatsApp message like:</p>
+        <p><strong>Remind me at 6 am to go gym</strong></p>
+    </div>
+
+    <a href="/logout" class="btn logout">Logout</a>
+
+</div>
+
+</body>
+</html>
